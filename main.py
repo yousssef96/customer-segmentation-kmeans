@@ -56,6 +56,7 @@ with tab_profiles:
         "Use this to interpret what distinguishes each customer segment."
     )
 
+
 # ---------------------------------------------------------------------
 # Predict tab
 # ---------------------------------------------------------------------
@@ -64,21 +65,43 @@ with tab_predict:
     st.write("Enter feature values below to see which segment a new customer falls into.")
 
     input_values = {}
+    
+    # Filter out 'session_duration' from auto-generated inputs if present
+    feature_cols = [c for c in num_cols if c != 'session_duration']
+
     cols = st.columns(2)
-    for i, col_name in enumerate(num_cols):
+    
+    # 1. Ask for Average Session Duration specifically (as string or number)
+    with cols[0]:
+        # If your raw data uses string durations like "00:01:30" or raw numbers:
+        if 'Average Session Duration' in df.columns:
+            default_duration = str(df['Average Session Duration'].iloc[0])
+            input_values['Average Session Duration'] = st.text_input(
+                "Average Session Duration", value=default_duration
+            )
+        else:
+            # Fallback if raw column is a number in raw df
+            input_values['Average Session Duration'] = st.number_input(
+                "Average Session Duration", value=60.0
+            )
+
+    # 2. Render inputs for the remaining numeric columns
+    for i, col_name in enumerate(feature_cols, start=1):
         with cols[i % 2]:
-            default_val = float(df[col_name].median())
+            default_val = float(df[col_name].median()) if col_name in df.columns else 0.0
             input_values[col_name] = st.number_input(col_name, value=default_val)
 
     if st.button("Predict Cluster"):
         try:
             input_df = pd.DataFrame([input_values])
+            
             # Add back excluded columns with placeholder values so schema matches training data
             for col in EXCLUDE_COLS:
-                input_df[col] = 0
+                if col not in input_df.columns:
+                    input_df[col] = 0
 
             prediction = predict_clusters(
-                data=input_df, model_uri=f"models:/{REGISTERED_MODEL_NAME}/1"
+                data=input_df, model_uri=f"models:/{REGISTERED_MODEL_NAME}/{MODEL_VERSION}"
             )
             st.success(f"Predicted cluster: {prediction.iloc[0]}")
         except Exception as e:

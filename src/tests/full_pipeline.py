@@ -10,7 +10,6 @@ from src.data_ingestion.load_data import load_data
 from src.features.preprocessing import get_numeric_cols
 from src.models.train_kmeans import kmeans_fit_log
 from src.models.profile_clusters import profile_clusters, cluster_sizes
-from src.serving.predict import predict_clusters
 
 df = load_data(file_path=RAW_DATA_PATH)
 num_cols = get_numeric_cols(df=df, exclude=EXCLUDE_COLS)
