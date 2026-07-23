@@ -1,16 +1,28 @@
-# Customer Segmentation with KMeans
+# Customer Segmentation with KMeans — BMW EV Launch Campaign
 
-Unsupervised customer segmentation on Google Analytics session data, built as a production-style ML pipeline with full MLflow experiment tracking and an interactive Streamlit app for exploring and predicting customer clusters.
+Unsupervised customer segmentation on website session data, built to answer a real marketing challenge: **how do you make an Electric Vehicle release a success?**
+
+## Business Context
+
+BMW is launching a new luxury EV priced at £70,000 and wants to attract potential buyers to book a test drive. Acting as BMW's marketing agency, the brief was to recommend how BMW should focus its £100,000 marketing budget to attract as many test drivers as possible, given that prior experience suggests likely buyers:
+
+- live in urban areas with driveway access
+- already own a BMW, or a comparable brand (e.g. Audi, Mercedes-Benz)
+
+The challenge had two parts:
+1. Use survey/questionnaire data to profile the type of person most likely to want a test drive (the target audience)
+2. Use Google Analytics data to segment website visitors into three actionable groups: **Non-Prospects**, **Prospects for Re-Targeting**, and **Prospects for a Later Campaign**
+
 
 ## Overview
 
-This project segments website visitors into behavioral clusters using KMeans clustering on session-level Google Analytics data (a 3-step engagement/conversion funnel). Visitors who did not convert (`Event 3 == 0`) are clustered into three interpretable business segments:
+Website visitors who did not convert through the test-drive funnel (`Event 3 == 0`) are clustered using KMeans on their session behavior (sessions, bounce rate, event completions, conversion rates, session duration) into three business-actionable segments that map directly to marketing spend decisions:
 
-- **Non-Prospects** — low engagement, unlikely to convert
-- **Prospects for Later Campaign** — moderate engagement, worth nurturing
-- **Prospects for Re-Targeting** — high engagement, high-value retargeting candidates
+- **Non-Prospects** — low engagement, unlikely to convert; not worth spend
+- **Prospects for Later Campaign** — moderate engagement; worth nurturing over time rather than immediate spend
+- **Prospects for Re-Targeting** — high engagement, high intent; the strongest candidates for immediate retargeting budget
 
-The project follows a modular `src/` architecture with MLflow tracking, `skops` model serialization, and a Streamlit front end for interactive cluster exploration and live prediction.
+The project follows a modular `src/` architecture with MLflow tracking, `skops` model serialization, and a Streamlit front end that lets BMW's marketing team explore segment sizes, profiles, and classify new visitors interactively — rather than reading the result off a static notebook.
 
 ## Features
 
@@ -20,7 +32,6 @@ The project follows a modular `src/` architecture with MLflow tracking, `skops` 
 - Safe model serialization via `skops` with explicit trusted-type declarations
 - Per-cluster profiling (mean/median/count by feature) to support business interpretation of segments
 - Interactive Streamlit app with cluster overview, feature profiling, and live prediction for new customers
-- Unit tests for data loading and prediction logic (`pytest`)
 
 ## Tech Stack
 
@@ -30,7 +41,6 @@ The project follows a modular `src/` architecture with MLflow tracking, `skops` 
 - **skops** — safe model serialization
 - **Streamlit** — interactive front end
 - **pandas** — data handling
-- **pytest** — testing
 - **loguru** — logging
 
 
@@ -86,11 +96,6 @@ The app has three tabs:
 - **Cluster Profiles** — mean/median feature values per cluster, for business interpretation
 - **Predict a New Customer** — enter session data to see which segment a new visitor falls into
 
-### 4. Run tests
-
-```bash
-uv run pytest
-```
 
 ## Modeling Notes
 
