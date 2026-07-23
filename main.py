@@ -66,26 +66,21 @@ with tab_predict:
 
     input_values = {}
     
-    # Filter out 'session_duration' from auto-generated inputs if present
     feature_cols = [c for c in num_cols if c != 'session_duration']
 
     cols = st.columns(2)
     
-    # 1. Ask for Average Session Duration specifically (as string or number)
     with cols[0]:
-        # If your raw data uses string durations like "00:01:30" or raw numbers:
         if 'Average Session Duration' in df.columns:
             default_duration = str(df['Average Session Duration'].iloc[0])
             input_values['Average Session Duration'] = st.text_input(
                 "Average Session Duration", value=default_duration
             )
         else:
-            # Fallback if raw column is a number in raw df
             input_values['Average Session Duration'] = st.number_input(
                 "Average Session Duration", value=60.0
             )
 
-    # 2. Render inputs for the remaining numeric columns
     for i, col_name in enumerate(feature_cols, start=1):
         with cols[i % 2]:
             default_val = float(df[col_name].median()) if col_name in df.columns else 0.0
@@ -103,7 +98,21 @@ with tab_predict:
             prediction = predict_clusters(
                 data=input_df, model_uri=f"models:/{REGISTERED_MODEL_NAME}/{MODEL_VERSION}"
             )
-            st.success(f"Predicted cluster: {prediction.iloc[0]}")
+            
+            # Extract the raw cluster ID
+            cluster_id = prediction.iloc[0]
+            
+            # Dictionary mapping each cluster ID to its business interpretation
+            cluster_meanings = {
+                0: "**Cluster 0 (High-Intent / Prospects for a Later Campaigns):** Characterized by the highest mean rate in Event 3 and a strong correlation with it. Indicating they are viable prospects for later campaigns.",
+                1: "**Cluster 1 (Non-prospect):** Characterized by the highest mean bounce rate and a strong correlation with it. They also have the lowest mean and a strong negative correlation (-0.79) with Event 1, indicating they are not viable prospects.",
+                2: "**Cluster 2 (Middle-funnel / Needs Retargeting):** This group displays the highest mean and strongest correlation with Event 2. These users exhibit high-intent behavior (e.g., configuring an EV or visiting the sign-up page) but drop off before final conversion, making them ideal targets for retargeting campaigns."
+            }
+            
+            # Display prediction result and its corresponding meaning
+            st.success(f"**Predicted cluster:** {cluster_id}")
+            st.info(cluster_meanings.get(cluster_id, "Unknown Cluster segment."))
+
         except Exception as e:
             logger.exception("Prediction failed in Streamlit app.")
             st.error(f"Prediction failed: {e}")
