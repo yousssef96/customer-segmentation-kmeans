@@ -13,6 +13,7 @@ The challenge had two parts:
 1. Use survey/questionnaire data to profile the type of person most likely to want a test drive (the target audience)
 2. Use Google Analytics data to segment website visitors into three actionable groups: **Non-Prospects**, **Prospects for Re-Targeting**, and **Prospects for a Later Campaign**
 
+**Note on data:** The dataset provided by Experian (a global data and analytics company)
 
 ## Overview
 
