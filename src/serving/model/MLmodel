@@ -1,7 +1,6 @@
-artifact_path: mlflow-artifacts:/1/models/m-2587be22e1b84b21a0705d7286260e16/artifacts
+artifact_path: mlflow-artifacts:/1/models/m-24a41f6071c44faf827dee2129827cdb/artifacts
 flavors:
   python_function:
-    code: code
     env:
       conda: conda.yaml
       virtualenv: python_env.yaml
@@ -10,27 +9,16 @@ flavors:
     predict_fn: predict
     python_version: 3.11.14
   sklearn:
-    code: code
+    code: null
     pickled_model: model.skops
     serialization_format: skops
     sklearn_version: 1.9.0
     skops_trusted_types:
     - src.utils.utils.parse_session_duration
-is_signature_from_type_hint: false
 mlflow_version: 3.14.0
-model_id: m-2587be22e1b84b21a0705d7286260e16
-model_size_bytes: 172204
-model_uuid: m-2587be22e1b84b21a0705d7286260e16
+model_id: m-24a41f6071c44faf827dee2129827cdb
+model_size_bytes: 170480
+model_uuid: m-24a41f6071c44faf827dee2129827cdb
 prompts: null
-run_id: 7e524c5333334baf9b32ad1b4d2cf36e
-saved_input_example_info:
-  artifact_path: input_example.json
-  pandas_orient: split
-  serving_input_path: serving_input_example.json
-  type: dataframe
-signature:
-  inputs: '[{"type": "any", "required": true}]'
-  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int32", "shape": [-1]}}]'
-  params: null
-type_hint_from_example: false
-utc_time_created: '2026-07-21 15:26:13.876878'
+run_id: d0e9f76b8480401cb1ede9d1986f5746
+utc_time_created: '2026-07-23 12:46:18.821191'

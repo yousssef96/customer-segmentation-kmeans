@@ -7,6 +7,7 @@ from sklearn.metrics import silhouette_score
 import mlflow
 from src.features.preprocessing import get_duration_parser
 from src.utils.logger import logger
+from src.config import REGISTERED_MODEL_NAME
 
 
 def evaluate_cluster(data_transformed, labels) -> dict:
@@ -84,6 +85,7 @@ def kmeans_fit_log(data: pd.DataFrame, num_clusters: int, num_cols: list[str]) -
             mlflow.sklearn.log_model(
                 cluster_pipeline,
                 name="cluster_pipeline",
+                registered_model_name=REGISTERED_MODEL_NAME,
                 skops_trusted_types=["src.utils.utils.parse_session_duration"],
             )
             logger.info("Model logged to MLflow registry.")
