@@ -15,6 +15,9 @@ The challenge had two parts:
 
 **Note on data:** The dataset provided by Experian (a global data and analytics company)
 
+Try it Live:  
+https://customer-segmentation-kmeans-s5maymrrq2xt8b7diabeq4.streamlit.app/
+
 ## Overview
 
 Website visitors who did not convert through the test-drive funnel (`Event 3 == 0`) are clustered using KMeans on their session behavior (sessions, bounce rate, event completions, conversion rates, session duration) into three business-actionable segments that map directly to marketing spend decisions:
